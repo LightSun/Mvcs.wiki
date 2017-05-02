@@ -63,12 +63,11 @@ easy to extend. And help us improve development efficiency.
  *          any state of one group is mutex with any state of the other group. That is if double states is mutex.
  *          when either one of them called {@linkplain AbstractState#onEnter()}, the other
  *          state's {@linkplain AbstractState#onExit()} must be called.
- *          see {@linkplain #setMutexState(int[], int[])} , {@linkplain #getMutexState(int[][])}
- *          and {@linkplain #getMutexState(int)}.
+ *          see {@linkplain #setMutexState(int[], int[])} ,and {@linkplain #getMutexState(int)}.
  *     </li>
  * </ul>
  */
 ```
 
 # Sample
-wait...
+base demo:  see com.heaven7.android.mvcs.test.sample.MvcsLogSample for detail.
