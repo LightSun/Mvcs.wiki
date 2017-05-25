@@ -144,6 +144,8 @@ StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
 ```
 - ### 2, 其他方法
 ```java
+   //是否被卸载
+   boolean isDetached();
    //获取进入的次数.
    int getEnterCount();
    //获取挂载的controller. 如果被卸载，则抛出异常
