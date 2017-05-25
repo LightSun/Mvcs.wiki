@@ -64,8 +64,13 @@
 
 # **StateTeamManager**(直接子类，DefaultStateTeamManager)
 StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
-- ### 1, 团队管理（team）
+
+- ### 1, 团队创建和管理（team）
 ```java
+   //创建团队
+   static <P> Team<P> createTeam(List<Member<P>> formal, @Nullable List<Member<P>> outer);
+   static <P> Team<P> createTeam(List<Member<P>> formal, @Nullable List<Member<P>> outer, 
+			TeamCallback<P> callback);
    // 注册团队。 并返回对应的团队id号
    int registerTeam(Team<P> team);
    int registerTeam(List<Member<P>> formal, @Nullable List<Member<P>> outer, TeamCallback<P> callback) ;
@@ -100,8 +105,13 @@ StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
    boolean dispatchMessage(int teamId, Message msg, @PolicyType byte policy, int memberFlags);
    boolean dispatchMessage(Message msg, @PolicyType byte policy, int memberFlags);
 ```
-- ### 4, 成员管理(member).
+- ### 4, 成员创建和管理(member).
 ```java
+   //创建成员
+   static <P> Member<P> createMember(IController<? extends AbstractState<P>, P> controller, 
+             int states, byte cooperateMethod);
+   static <P> Member<P> createMember(IController<? extends AbstractState<P>, P> controller, int states); 
+   
    //添加正式成员
    boolean addFormalMember(int teamId, Member<P> member);
    boolean addFormalMemberStates(int teamId, IController<? extends AbstractState<P>, P> controller, int states);
