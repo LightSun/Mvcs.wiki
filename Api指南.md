@@ -127,3 +127,31 @@ StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
    boolean deleteOuterMembeStates(int teamId, IController<? extends AbstractState<P>, P> controller,int targetStates);
 ```
    
+# **AbstractState**(子类，SimpleState, DefaultState)
+
+- ### 1, 生命周期方法.
+```java
+   //状态进入时调用
+   void onEnter();
+   //状态再次进入时调用、前提是之前已经enter并且没有exit
+   void onReenter();
+   // 状态退出时调用
+   void onExit(); 
+   //更新状态，被controller.update方法调用
+   void onUpdate(long deltaTime, P param)
+   //释放资源的时候被调用。 called by controller.dispose().
+   void onDispose() ;
+```
+- ### 2, 其他方法
+```java
+   //获取进入的次数.
+   int getEnterCount();
+   //获取挂载的controller. 如果被卸载，则抛出异常
+   IController<?, P> getController();
+   //通过controller获取owner.   如果被卸载，则抛出异常
+   Object getOwner() ;
+   //获取状态的id 一般是对应的flag. 2^n
+   int getId();
+   //处理消息。一般是通过controller.发送过来的。
+   boolean handleMessage(Message msg) ;
+```
