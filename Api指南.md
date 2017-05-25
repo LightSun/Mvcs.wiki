@@ -11,7 +11,7 @@
      void setParameterMerger(ParameterMerger<P> merger) 
 ```
 
-- ###  1, 首选是对状态的 '增删改查'. 相应的会导致State的生命周期方法被调用.Enter/Reenter/Exit
+- ###  1, 首选是对状态的 'CRUD'. 相应的会导致State的生命周期方法被调用.Enter/Reenter/Exit
    分当前状态和全局状态(全局状态方法较少)。     
   - #### 增加: addState(int states, P extra) and addState(int states);
   - #### 删除：removeState(int states, P param) and removeState(int states).
@@ -37,7 +37,7 @@
    // 指定的事件是否被锁定。
    isLockedEvent(int key) 
 ```
-- ### 4, 更新
+- ### 4, 更新(针对游戏)
 ```java
  //更新状态和消息. 给定的延迟和参数。
  void update(long deltaTime,  P param);
@@ -64,6 +64,56 @@
 
 # **StateTeamManager**(直接子类，DefaultStateTeamManager)
 StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
-- ### 对团队（team）的 'CRUD'
+- ### 1, 团队管理（team）
+```java
+   // 注册团队。 并返回对应的团队id号
+   int registerTeam(Team<P> team);
+   int registerTeam(List<Member<P>> formal, @Nullable List<Member<P>> outer, TeamCallback<P> callback) ;
+   int registerTeam(List<Member<P>> formal, @Nullable List<Member<P>> outer) ;
+   int registerTeam(List<Member<P>> formal); 
 
+   //反注册团队
+   void unregisterTeam(Team<P> team) ;
+   void unregisterTeam(int teamId);
+   void unregisterAllTeam();
 
+   //根据团队id获取团队
+   Team<P> getTeam(int teamId);
+   //获取有指定成员的所有团队(不会重复)。
+   List<Team<P>> getTeams(Member<P> member, @Nullable List<Team<P>> outList) ; 
+   //获取有指定正式成员的所有团队
+   List<Team<P>> getTeamsAsFormal(Member<P> member, @Nullable List<Team<P>> outList);
+   //获取有指定外围成员的所有团队
+   List<Team<P>> getTeamsAsOuter(Member<P> member, @Nullable List<Team<P>> outList);
+```
+
+- ### 2, 团队的更新
+```java
+    //团队的更新
+   void update(int teamId, long deltaTime, P param);
+   void update(long deltaTime, P param);
+```
+- ### 3, 分发团队消息.
+```java
+   //分发消息给指定团队或者所有团队, policy代表策略。是广播还是消费策略。 
+   //     memberFlags是否发送给成员（目前有正式formal和外围outer）的标志。
+   boolean dispatchMessage(int teamId, Message msg, @PolicyType byte policy, int memberFlags);
+   boolean dispatchMessage(Message msg, @PolicyType byte policy, int memberFlags);
+```
+- ### 4, 成员管理(member).
+```java
+   //添加正式成员
+   boolean addFormalMember(int teamId, Member<P> member);
+   boolean addFormalMemberStates(int teamId, IController<? extends AbstractState<P>, P> controller, int states);
+   //添加外围成员
+   boolean addOuterMember(int teamId, Member<P> member);
+   boolean addOuterMemberStates(int teamId, IController<? extends AbstractState<P>, P> controller, int states);
+  
+   //删除正式成员或其部分状态
+   boolean deleteFormalMember(int teamId, IController<? extends AbstractState<P>, P> controller);
+   boolean deleteFormalMembeStates(int teamId, IController<? extends AbstractState<P>, P> controller,int targetStates);
+   //删除外围成员或其部分状态
+   boolean deleteOuterMember(int teamId, IController<? extends AbstractState<P>, P> controller);
+   boolean deleteOuterMembeStates(int teamId, IController<? extends AbstractState<P>, P> controller,int targetStates);
+```
+   
