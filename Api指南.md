@@ -1,7 +1,7 @@
 目前整个框架包含2个核心派系。 控制器 (IController及其子类) 和 团队管理（StateTeamManager）。
 其他相关的比较重要的就是抽象类AbstractState. 那么只要把这3个类的API理解。整个框架就so easy了。
 
-# **IController Api**
+# **控制器 IController Api**
 它的api相当多。 毕竟代表了整个框架的核心api. 
 必调用的api.
 ```java
@@ -62,7 +62,7 @@
     void setTeamEnabled(boolean enable)
 ```
 
-# **StateTeamManager**(直接子类，DefaultStateTeamManager)
+# **状态团队管理器StateTeamManager**(直接子类，DefaultStateTeamManager)
 StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
 
 - ### 1, 团队创建和管理（team）
@@ -127,7 +127,7 @@ StateTeamManager 可以管理所有的团队， 并辅助管理它的成员。
    boolean deleteOuterMembeStates(int teamId, IController<? extends AbstractState<P>, P> controller,int targetStates);
 ```
    
-# **AbstractState**(子类，SimpleState, DefaultState)
+# ** 状态AbstractState**(子类，SimpleState, DefaultState)
 
 - ### 1, 生命周期方法.
 ```java
